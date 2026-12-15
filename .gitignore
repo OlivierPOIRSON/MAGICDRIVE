@@ -1,0 +1,37 @@
+# Dépendances
+node_modules/
+.pnp*
+# Builds
+dist/
+build/
+*.tsbuildinfo
+coverage/
+# Cloudflare / Wrangler (état local D1, KV, cache)
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+# Variables d'environnement (jamais de secrets dans Git)
+.env
+.env.*
+!.env.example
+# Jetons et identifiants Google : ne jamais committer
+client_secret*.json
+credentials*.json
+token*.json
+*.pem
+*.key
+# Logs
+*.log
+npm-debug.log*
+logs/
+# Éditeurs / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+# Tests
+playwright-report/
+test-results/

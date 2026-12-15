@@ -1,0 +1,50 @@
+/*
+ * Responsive.
+ * ≥ 1024 px en paysage : la scène reproduit la maquette à l'identique, mise à l'échelle.
+ * En dessous (tablette portrait, mobile) : chaque bloc garde EXACTEMENT son dessin
+ * de maquette, mis à l'échelle de la largeur d'écran, et les blocs s'empilent.
+ */
+@media (max-width: 1023px), (orientation: portrait) {
+  html, body, #root { height: auto; min-height: 100%; }
+  body { overflow: auto; }
+  .ecran { display: block; padding: 12px 0 24px; }
+  .scene, .contenu {
+    position: static; width: auto; height: auto; overflow: visible;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    pointer-events: auto;
+  }
+  .scene::before { display: none; }
+
+  /* Chaque bloc calcule sa propre échelle : sa largeur de maquette tient dans l'écran. */
+  .abs {
+    --u: min(1px, calc((100vw - 24px) / var(--w)));
+    position: relative; left: auto; top: auto; flex: none;
+  }
+
+  .feuillage, .bulle { display: none; }
+  .mascotte { --u: min(0.6px, calc((100vw - 24px) / var(--w))); order: -1; }
+  .logo { order: -2; }
+  .cloche, .profil { display: none; }
+
+  /* Navigation : barre horizontale défilante */
+  .sidebar {
+    --u: 0.8px;
+    width: calc(100vw - 24px); height: auto; padding: 6px;
+    overflow-x: auto;
+  }
+  .sidebar ul { display: flex; gap: 4px; }
+  .sidebar__link, .sidebar__link.is-active { margin: 0; padding: 0 14px 0 10px; white-space: nowrap; gap: 10px; }
+  .sidebar__sep { margin: 0; }
+  .sidebar__sep::before { display: none; }
+  .sidebar__badge { right: 0; top: 0; }
+
+  /* Blocs très larges : réorganisés sur 2 ou 3 colonnes pour rester lisibles */
+  .bandeau.abs { --w: 430 !important; height: auto; grid-template-columns: 1fr 1fr; padding: calc(10 * var(--u)) 0; row-gap: calc(12 * var(--u)); }
+  .bandeau__cell { height: calc(48 * var(--u)); }
+  .bandeau__cell:nth-child(3) { border-left: 0; }
+  .actions.abs { --w: 540 !important; height: auto; padding: calc(52 * var(--u)) calc(14 * var(--u)) calc(16 * var(--u)); }
+  .actions__liste { position: static; width: auto; grid-template-columns: repeat(3, 1fr); }
+
+  .module { height: auto; min-height: 50vh; }
+  .apercu { flex-wrap: wrap; height: auto; padding: 0 12px; text-align: center; }
+}

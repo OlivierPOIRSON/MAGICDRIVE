@@ -1,0 +1,28 @@
+{
+  "name": "magicdrive",
+  "private": true,
+  "version": "0.0.0",
+  "description": "MAGICDRIVE : gestion intelligente de deux espaces Google Drive (PRO et PERSO)",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:api": "npm run dev -w @magicdrive/api",
+    "dev:web": "npm run dev -w @magicdrive/web",
+    "build": "npm run build -w @magicdrive/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:smoke": "node tests/smoke/smoke.mjs",
+    "db:migrate:local": "npm run db:migrate:local -w @magicdrive/api"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

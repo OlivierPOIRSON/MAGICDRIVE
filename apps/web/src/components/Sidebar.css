@@ -1,0 +1,55 @@
+.sidebar {
+  padding: calc(34 * var(--u)) 0 0;
+  border-radius: calc(26 * var(--u));
+  background: linear-gradient(180deg, rgba(6, 62, 68, 0.72), rgba(2, 36, 41, 0.82));
+}
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sidebar li { position: relative; }
+.sidebar__sep { margin-top: calc(6 * var(--u)); }
+.sidebar__sep::before {
+  content: ''; position: absolute; left: calc(26 * var(--u)); right: calc(20 * var(--u)); top: calc(-4 * var(--u));
+  height: calc(1.5 * var(--u)); background: var(--turquoise-line);
+}
+
+.sidebar__link {
+  position: relative;
+  display: flex; align-items: center; gap: calc(22 * var(--u));
+  height: calc(53.6 * var(--u));
+  margin: 0 calc(3 * var(--u));
+  padding-left: calc(20 * var(--u));
+  font-size: calc(23 * var(--u));
+  letter-spacing: -0.01em;
+  color: var(--texte);
+  text-shadow: 0 0 calc(6 * var(--u)) rgba(0, 0, 0, 0.6);
+  border-radius: calc(16 * var(--u));
+  transition: background 0.2s ease;
+}
+.sidebar__link:hover:not(.is-active) { background: rgba(54, 227, 239, 0.1); }
+
+.sidebar__icon {
+  width: calc(44 * var(--u)); height: calc(40 * var(--u)); flex: none;
+  color: var(--turquoise);
+  filter: drop-shadow(0 0 calc(4 * var(--u)) rgba(54, 227, 239, 0.65));
+}
+
+/* Élément actif : pilule dorée lumineuse */
+.sidebar__link.is-active {
+  height: calc(56 * var(--u));
+  margin: 0 calc(-1 * var(--u)) calc(14 * var(--u));
+  color: #fff;
+  background: linear-gradient(180deg, #e9b632 0%, #b67d0e 55%, #8d5c05 100%);
+  border: calc(2 * var(--u)) solid #ffe17a;
+  box-shadow: 0 0 calc(16 * var(--u)) rgba(255, 200, 40, 0.75), inset 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(255, 245, 190, 0.55);
+}
+.sidebar__link.is-active .sidebar__icon { color: #ffe98a; filter: drop-shadow(0 0 calc(5 * var(--u)) rgba(255, 230, 120, 0.9)); }
+
+.badge {
+  display: inline-grid; place-items: center;
+  min-width: calc(24 * var(--u)); height: calc(24 * var(--u));
+  padding: 0 calc(5 * var(--u));
+  border-radius: 999px;
+  font-size: calc(15 * var(--u)); font-weight: 700; color: #fff;
+  background: radial-gradient(circle at 35% 30%, #ffa04a, #e9600c);
+  box-shadow: 0 0 calc(8 * var(--u)) rgba(255, 120, 30, 0.8);
+}
+.sidebar__badge { position: absolute; right: calc(10 * var(--u)); top: calc(-2 * var(--u)); }

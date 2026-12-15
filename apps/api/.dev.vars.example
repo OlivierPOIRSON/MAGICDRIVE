@@ -1,0 +1,14 @@
+# Variables locales du Worker (copiées dans .dev.vars, ignoré par Git).
+# NE JAMAIS committer de vraie valeur. En production : `wrangler secret put NOM`.
+
+# Origines autorisées par CORS (séparées par des virgules, correspondance exacte).
+ALLOWED_ORIGINS=http://localhost:5173
+
+# --- Préparé pour la phase OAuth (laisser vide en phase 0) ---
+# GOOGLE_CLIENT_ID=
+# GOOGLE_CLIENT_SECRET=
+# GOOGLE_REDIRECT_URI=http://localhost:8787/api/auth/google/callback
+# Clé de chiffrement des refresh tokens Google stockés dans D1 (32 octets en base64).
+# TOKEN_ENCRYPTION_KEY=
+# Clé de signature des sessions de l'application.
+# SESSION_SIGNING_KEY=

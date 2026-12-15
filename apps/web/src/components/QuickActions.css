@@ -1,0 +1,30 @@
+.actions { border-radius: calc(26 * var(--u)); background: linear-gradient(180deg, rgba(4, 52, 56, 0.6), rgba(2, 34, 38, 0.75)); }
+.actions__titre { position: absolute; left: calc(28 * var(--u)); top: calc(4 * var(--u)); margin: 0; display: flex; align-items: center; gap: calc(10 * var(--u)); font-size: calc(28 * var(--u)); font-weight: 700; }
+.actions__etincelle { width: calc(30 * var(--u)); height: calc(30 * var(--u)); color: var(--or-vif); filter: drop-shadow(0 0 calc(5 * var(--u)) rgba(255, 210, 60, 0.9)); }
+.actions__liste { position: absolute; left: calc(15 * var(--u)); top: calc(48 * var(--u)); margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 160fr 158fr 156fr 158fr 162fr 158fr; gap: calc(11 * var(--u)); width: calc(1010 * var(--u)); }
+
+.tuile {
+  --c1: #0d6f9c; --c2: #08455f; --bord: #3cc9ff; --lueur: rgba(60, 200, 255, 0.55);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  height: calc(134 * var(--u)); padding-bottom: calc(12 * var(--u));
+  border-radius: calc(18 * var(--u));
+  border: calc(2 * var(--u)) solid var(--bord);
+  background: linear-gradient(180deg, var(--c1), var(--c2));
+  box-shadow: 0 0 calc(10 * var(--u)) var(--lueur), inset 0 calc(2 * var(--u)) calc(10 * var(--u)) rgba(255, 255, 255, 0.22);
+  text-align: center; line-height: 1.12;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.tuile:hover { transform: translateY(calc(-3 * var(--u))); box-shadow: 0 0 calc(18 * var(--u)) var(--lueur), inset 0 calc(2 * var(--u)) calc(10 * var(--u)) rgba(255, 255, 255, 0.28); }
+.tuile__ic { width: calc(52 * var(--u)); height: calc(52 * var(--u)); margin-bottom: calc(8 * var(--u)); }
+.tuile strong { font-size: calc(26 * var(--u)); font-weight: 500; text-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, 0.5); }
+.tuile span { font-size: calc(19 * var(--u)); text-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, 0.5); }
+
+.tuile--bleu .tuile__ic { color: #5fe4ff; }
+.tuile--vert { --c1: #239a33; --c2: #10611c; --bord: #6cf07a; --lueur: rgba(90, 230, 100, 0.55); }
+.tuile--vert .tuile__ic { color: #fff3b0; }
+.tuile--jaune { --c1: #9c8606; --c2: #5f5103; --bord: #ffe24a; --lueur: rgba(255, 220, 60, 0.55); }
+.tuile--rouge { --c1: #a8232b; --c2: #6c1017; --bord: #ff7a7a; --lueur: rgba(255, 90, 90, 0.55); }
+.tuile--violet { --c1: #5534b2; --c2: #2f1c72; --bord: #ad94ff; --lueur: rgba(160, 130, 255, 0.55); }
+.tuile--violet .tuile__ic { color: #cdbdff; }
+.tuile--turquoise { --c1: #0f7471; --c2: #08494a; --bord: #4be8e0; --lueur: rgba(70, 230, 220, 0.5); }
+.tuile--turquoise .tuile__ic { color: #ffd21f; }

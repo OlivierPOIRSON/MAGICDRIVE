@@ -1,0 +1,27 @@
+.graph { border-radius: calc(22 * var(--u)); }
+.graph__titre { position: absolute; left: calc(26 * var(--u)); top: calc(6 * var(--u)); margin: 0; font-size: calc(24 * var(--u)); font-weight: 700; letter-spacing: -0.01em; }
+
+/* Anneau de répartition */
+.donut { position: absolute; left: calc(40 * var(--u)); top: calc(46 * var(--u)); width: calc(146 * var(--u)); height: calc(146 * var(--u)); border-radius: 50%; box-shadow: 0 0 calc(12 * var(--u)) rgba(60, 220, 240, 0.35); }
+.donut__centre { position: absolute; inset: calc(23 * var(--u)); border-radius: 50%; background: radial-gradient(circle, #02262b, #01191d); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+.donut__centre strong { font-size: calc(23 * var(--u)); font-weight: 700; }
+.donut__centre span { font-size: calc(18 * var(--u)); }
+.legende { position: absolute; left: calc(212 * var(--u)); right: calc(28 * var(--u)); top: calc(40 * var(--u)); margin: 0; padding: 0; list-style: none; }
+.legende li { display: flex; align-items: center; gap: calc(14 * var(--u)); height: calc(26.5 * var(--u)); font-size: calc(17 * var(--u)); }
+.legende__ic { width: calc(24 * var(--u)); height: calc(24 * var(--u)); flex: none; }
+.legende__pct { margin-left: auto; }
+
+/* Courbes d'évolution */
+.courbes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.courbes__grille { stroke: rgba(80, 230, 240, 0.14); stroke-width: 1; }
+.courbes__cadre { stroke: rgba(80, 230, 240, 0.35); stroke-width: 1.2; }
+.courbes__axe { fill: #f1fbfb; font-size: 17px; font-family: var(--font-ui); }
+.serie polyline { fill: none; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.serie circle { fill: #fff; stroke-width: 3.5; }
+.serie--pro polyline, .serie--pro circle { stroke: #2ff0f4; }
+.serie--pro { filter: drop-shadow(0 0 4px rgba(50, 240, 245, 0.85)); }
+.serie--perso polyline, .serie--perso circle { stroke: #ffd21f; }
+.serie--perso { filter: drop-shadow(0 0 4px rgba(255, 210, 30, 0.85)); }
+.courbes__legende text { fill: #f1fbfb; font-size: 17px; font-family: var(--font-ui); }
+.pt-pro { fill: #2ff0f4; filter: drop-shadow(0 0 3px #2ff0f4); }
+.pt-perso { fill: #ffd21f; filter: drop-shadow(0 0 3px #ffd21f); }

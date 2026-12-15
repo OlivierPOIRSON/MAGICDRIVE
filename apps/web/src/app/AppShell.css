@@ -1,0 +1,24 @@
+/* Écran plein : fond bleu pétrole profond avec halos lumineux */
+.ecran {
+  min-height: 100%;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(ellipse 45% 40% at 38% 45%, rgba(20, 120, 120, 0.35), transparent 70%),
+    radial-gradient(ellipse 40% 45% at 80% 30%, rgba(14, 95, 100, 0.35), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 50% 55%, #03363c 0%, #012328 55%, #00161a 100%);
+}
+
+/* Scène à l'échelle de la maquette (1672 × 941) */
+.scene { position: relative; width: calc(1672 * var(--u)); height: calc(941 * var(--u)); overflow: hidden; }
+.scene::before {
+  /* Silhouettes de feuillage très discrètes dans le fond */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 9% 16% at 72% 22%, rgba(30, 120, 110, 0.18), transparent 70%),
+    radial-gradient(ellipse 8% 14% at 92% 60%, rgba(30, 120, 110, 0.16), transparent 70%),
+    radial-gradient(ellipse 10% 18% at 12% 92%, rgba(30, 120, 110, 0.16), transparent 70%);
+}
+.mascotte { z-index: 1; object-fit: contain; pointer-events: none; }
+.contenu { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.contenu > * { pointer-events: auto; }
+.contenu .abs { pointer-events: auto; }

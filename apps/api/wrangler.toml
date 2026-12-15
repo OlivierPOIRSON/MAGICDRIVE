@@ -1,0 +1,26 @@
+# Configuration du Worker MAGICDRIVE API.
+# Aucun secret ici : les secrets passent par `wrangler secret put` (prod) ou .dev.vars (local).
+name = "magicdrive-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+send_metrics = false
+
+[observability]
+enabled = true
+
+[vars]
+# Production : origine GitHub Pages uniquement (l'origine n'inclut jamais le chemin /magicdrive/).
+# À ajuster quand le dépôt GitHub définitif sera choisi. Surchargée en local par .dev.vars.
+ALLOWED_ORIGINS = "https://olivierpoirson.github.io"
+APP_ENV = "production"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "magicdrive"
+# Identifiant fictif : suffisant pour le développement local (base SQLite locale dans .wrangler/).
+# Remplacer par l'ID réel après `wrangler d1 create magicdrive` (ce n'est pas un secret).
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# KV : non utilisé en phase 0 (aucun besoin technique justifié pour l'instant).

@@ -1,0 +1,34 @@
+/* Jetons de design MAGICDRIVE — relevés sur la maquette officielle (1672 × 941). */
+:root {
+  /* Unité de maquette : 1 px de la maquette, mis à l'échelle de la fenêtre. */
+  --u: min(calc(100vw / 1672), calc(100vh / 941));
+
+  /* Fonds bleu pétrole */
+  --petrole-900: #00171b;
+  --petrole-800: #012328;
+  --petrole-700: #03343a;
+  --petrole-600: #064a50;
+
+  /* Accents */
+  --turquoise: #36e3ef;
+  --turquoise-soft: rgba(54, 227, 239, 0.55);
+  --turquoise-line: rgba(80, 230, 240, 0.42);
+  --or: #ffc928;
+  --or-vif: #ffd84a;
+  --or-profond: #e6a400;
+  --vert-lime: #a8f20e;
+  --creme: #fbf1d8;
+  --texte: #f3fbfb;
+  --texte-doux: #cfe6e8;
+  --texte-sombre: #1b1f1d;
+
+  /* Cartes vitrées */
+  --verre-fond: linear-gradient(160deg, rgba(14, 92, 98, 0.55) 0%, rgba(3, 44, 50, 0.72) 55%, rgba(2, 35, 40, 0.8) 100%);
+  --verre-bord: rgba(87, 232, 240, 0.55);
+  --verre-ombre: 0 0 calc(14 * var(--u)) rgba(54, 227, 239, 0.28), inset 0 0 calc(18 * var(--u)) rgba(120, 240, 245, 0.12);
+  --rayon-carte: calc(22 * var(--u));
+
+  /* Typographies */
+  --font-ui: 'Roboto Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-titre: 'Montserrat', 'Roboto Condensed', system-ui, sans-serif;
+}

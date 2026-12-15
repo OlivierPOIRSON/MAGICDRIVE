@@ -1,0 +1,33 @@
+.lancer {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; gap: calc(16 * var(--u));
+  padding-left: calc(18 * var(--u));
+  border-radius: 999px;
+  border: calc(4 * var(--u)) solid #ffd84a;
+  background: radial-gradient(ellipse at 50% 20%, #6b4a10 0%, #3d2706 55%, #2a1903 100%);
+  box-shadow: 0 0 calc(22 * var(--u)) rgba(255, 200, 40, 0.95), 0 0 calc(50 * var(--u)) rgba(255, 180, 20, 0.45), inset 0 0 calc(16 * var(--u)) rgba(255, 210, 80, 0.55);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.lancer:hover { transform: scale(1.02); }
+.lancer__ic { width: calc(72 * var(--u)); height: calc(72 * var(--u)); color: #ffd84a; flex: none; filter: drop-shadow(0 0 calc(6 * var(--u)) rgba(255, 210, 60, 0.9)); }
+.lancer__texte { display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+.lancer__texte strong { font-size: calc(42 * var(--u)); font-weight: 700; color: #fff7df; }
+.lancer__texte span { font-size: calc(25 * var(--u)); letter-spacing: -0.02em; color: #fff1cf; white-space: nowrap; }
+.lancer__info { position: absolute; left: 0; right: 0; top: 100%; margin: calc(4 * var(--u)) 0 0; font-size: calc(13 * var(--u)); text-align: center; color: var(--or-vif); }
+
+/* Poussière d'étoiles dorée autour du bouton */
+.lancer__etincelles {
+  position: absolute; inset: calc(-40 * var(--u)) calc(-24 * var(--u));
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #fff6c0 0 1.5px, transparent 2.5px) 8% 18% / calc(9 * var(--u)) calc(9 * var(--u)) no-repeat,
+    radial-gradient(circle, #ffe680 0 1.5px, transparent 2.5px) 22% 6% / calc(8 * var(--u)) calc(8 * var(--u)) no-repeat,
+    radial-gradient(circle, #ffd84a 0 2px, transparent 3px) 38% 2% / calc(10 * var(--u)) calc(10 * var(--u)) no-repeat,
+    radial-gradient(circle, #fff6c0 0 1.5px, transparent 2.5px) 3% 70% / calc(8 * var(--u)) calc(8 * var(--u)) no-repeat,
+    radial-gradient(circle, #ffe680 0 2px, transparent 3px) 96% 84% / calc(10 * var(--u)) calc(10 * var(--u)) no-repeat,
+    radial-gradient(circle, #fff6c0 0 1.5px, transparent 2.5px) 88% 96% / calc(8 * var(--u)) calc(8 * var(--u)) no-repeat,
+    radial-gradient(circle, #ffd84a 0 2px, transparent 3px) 70% 99% / calc(10 * var(--u)) calc(10 * var(--u)) no-repeat,
+    radial-gradient(circle, #ffe680 0 1.5px, transparent 2.5px) 99% 40% / calc(8 * var(--u)) calc(8 * var(--u)) no-repeat;
+  animation: scintille 3.2s ease-in-out infinite;
+}
+@keyframes scintille { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }

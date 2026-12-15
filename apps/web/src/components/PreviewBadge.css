@@ -1,0 +1,5 @@
+.apercu { margin: 0; display: flex; align-items: center; justify-content: center; gap: calc(14 * var(--u)); font-size: calc(13.5 * var(--u)); color: rgba(220, 245, 245, 0.78); z-index: 3; }
+.apercu__api { display: inline-flex; align-items: center; gap: calc(6 * var(--u)); }
+.apercu__api::before { content: ''; width: calc(9 * var(--u)); height: calc(9 * var(--u)); border-radius: 50%; background: #8aa; }
+.apercu__api--ok::before { background: #5be35b; box-shadow: 0 0 calc(6 * var(--u)) #5be35b; }
+.apercu__api--hors-ligne::before { background: #ff6a5a; box-shadow: 0 0 calc(6 * var(--u)) #ff6a5a; }

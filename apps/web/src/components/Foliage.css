@@ -1,0 +1,3 @@
+.feuillage { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.feuillage img { object-fit: cover; }
+.feuille { opacity: 0.85; filter: brightness(0.75) saturate(1.1) drop-shadow(0 0 calc(6 * var(--u)) rgba(0, 0, 0, 0.6)); }
