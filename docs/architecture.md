@@ -71,7 +71,11 @@ Monorepo géré par les **workspaces npm** (aucun outil supplémentaire).
 - **En-têtes de sécurité** : `nosniff`, `no-referrer`, `X-Frame-Options: DENY`, `no-store`.
 - **D1** : schéma initial préparé (voir ci-dessous). **KV** : non utilisé (aucun besoin justifié).
 
-## Données (D1) : schéma préparé
+## Données (D1)
+
+Détail complet, garde-fous et procédure d’application : [base-de-donnees.md](base-de-donnees.md).
+
+### Schéma initial (0001)
 
 | Table | Rôle |
 | --- | --- |

@@ -51,3 +51,15 @@ Format : décision, raison, alternatives écartées. Dates en heure de Paris.
 | @fontsource/roboto-condensed, @fontsource/montserrat | polices auto-hébergées (pas d’appel à Google Fonts) |
 
 Le fichier `package-lock.json` fige l’arbre complet. `npm audit` : 0 vulnérabilité à l’installation.
+
+## D-010 · Séparation PRO / PERSO garantie par la base (15/12/2026)
+- **Raison** : ne pas dépendre uniquement du code. Clés étrangères composites `(id, space)`,
+  déclencheurs « même espace » et espace immuable : une erreur de programmation ne peut pas mélanger les espaces.
+- **Contrainte respectée** : les tables de la migration 0001 (dont les protections) ne sont pas modifiées.
+
+## D-011 · Garde-fous en base, contrôle complet dans l'API (15/12/2026)
+- **Raison** : les déclencheurs SQLite ne peuvent pas parcourir une arborescence. La base bloque le dossier
+  protégé et son contenu direct ; l'API vérifiera toute la chaîne des parents. Double protection.
+
+## D-012 · Journal d'audit inviolable (15/12/2026)
+- **Raison** : l'historique doit faire foi. `audit_events` refuse UPDATE et DELETE par déclencheur.
